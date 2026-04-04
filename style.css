@@ -1,0 +1,461 @@
+.intro-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+}
+
+.intro-card {
+  width: 100%;
+  max-width: 1100px;
+  background: #f4dfd3;
+  border-radius: 30px;
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.polaroid-photo {
+  background: white;
+  padding: 15px 15px 30px;
+  border-radius: 8px;
+  width: 320px;
+  transform: rotate(-8deg);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.polaroid-photo img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #f5f5f5;
+}
+
+
+.polaroid-photo p {
+  margin-top: 15px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #444;
+  text-align: center;
+}
+
+.intro-content {
+  flex: 1;
+  text-align: center;
+}
+
+.intro-content h2 {
+  font-size: 4rem;
+  color: #5a4258;
+  font-family: 'Dancing Script', cursive;
+  margin-bottom: 30px;
+}
+
+.intro-quote {
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 35px;
+}
+
+.intro-content button {
+  background: #5a4258;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.intro-content button:hover {
+  background: #7a5b73;
+  transform: scale(1.05);
+}
+
+@media(max-width: 768px) {
+  .intro-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px;
+  }
+
+  .polaroid-photo {
+    width: 260px;
+    transform: rotate(-4deg);
+  }
+
+  .polaroid-photo img {
+    height: 280px;
+  }
+
+  .intro-content h2 {
+    font-size: 2.8rem;
+  }
+
+  .intro-quote {
+    font-size: 1.1rem;
+  }
+}
+
+/* Styles for the surprise / main page */
+.main-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 30px;
+  background: linear-gradient(180deg, #fff8f6 0%, #f4dfd3 100%);
+}
+
+.main-greeting {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.main-greeting h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3.6rem;
+  color: #5a4258;
+  margin: 0 0 10px 0;
+}
+
+.main-greeting p {
+  font-size: 1.2rem;
+  color: #333;
+  max-width: 820px;
+}
+
+.audio-control {
+  margin: 20px 0;
+}
+
+.gallery {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.gallery figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 220px;
+  height: 300px;
+  object-fit: contain; /* show entire image */
+  object-position: center;
+  background: #fff;
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  transition: transform 0.25s ease;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.gallery img:hover {
+  transform: translateY(-6px) scale(1.04);
+}
+
+.gallery figcaption {
+  font-size: 0.95rem;
+  color: #5a4258;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Lightbox / modal for full-size preview */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  z-index: 1001;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92%;
+  max-height: 86%;
+  border-radius: 8px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+.lightbox .close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+  z-index:1002;
+}
+
+/* Decorations: balloons and character - bring to front */
+.decorations {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999; /* bring decorations above page content */
+  overflow: visible;
+}
+
+.balloon {
+  position: absolute;
+  width: 80px;
+  height: 110px;
+  border-radius: 50% 50% 45% 45%;
+  transform-origin: bottom center;
+  animation: float 6s ease-in-out infinite;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+  opacity: 0.95;
+  z-index: 980;
+}
+
+/* ensure balloons string (the thin line) stays visible */
+.balloon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 40px;
+  background: rgba(0,0,0,0.25);
+  transform: translateX(-50%);
+  z-index: 979;
+}
+
+.balloon-1 { left: 6%; top: 8%; background: linear-gradient(180deg,#ffd1a8,#ffb86b); animation-duration:7s; }
+.balloon-2 { left: 20%; top: 22%; background: linear-gradient(180deg,#a7d7ff,#6fb7ff); animation-duration:6.2s; }
+.balloon-3 { right: 10%; top: 12%; background: linear-gradient(180deg,#f3c1ff,#e37bff); animation-duration:6.8s; }
+.balloon-4 { left: 52%; top: 6%; background: linear-gradient(180deg,#b8ffcf,#6fffa0); animation-duration:8s; }
+.balloon-5 { right: 26%; top: 28%; width:60px; height:80px; background: linear-gradient(180deg,#fff68f,#ffeb5c); animation-duration:7.4s; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-18px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+
+.judy-character {
+  position: fixed;
+  right: 18px;
+  bottom: 6px;
+  width: 220px;
+  z-index: 6;
+  opacity: 0.98;
+  pointer-events: none;
+  transform-origin: bottom center;
+  animation: sway 5s ease-in-out infinite;
+}
+
+/* Multiple Judy character variants */
+.judy-1 { right: 18px; bottom: 6px; width: 220px; z-index: 995; opacity: 0.98; animation-delay: 0s; }
+.judy-2 { left: 14px; bottom: 10px; width: 180px; z-index: 994; opacity: 0.96; transform: scaleX(-1); animation-delay: 0.6s; }
+.judy-3 { right: 60px; top: 14px; width: 140px; z-index: 993; opacity: 0.9; animation-duration: 6s; animation-delay: 1.2s; }
+
+/* Reuse the same keyframe animation 'sway' declared earlier */
+.judy-1, .judy-2, .judy-3 { position: fixed; pointer-events: none; transform-origin: bottom center; animation-name: sway; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+
+@keyframes sway {
+  0% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+
+/* Ensure main content sits above decorations */
+.intro-page, .main-page, .intro-card, .intro-content {
+  position: relative;
+  z-index: 10;
+}
+
+@media (max-width: 600px) {
+  .balloon { width: 48px; height: 66px; }
+  .balloon::after { height: 26px; }
+  .judy-character { width: 140px; right: 12px; bottom: 6px; }
+  .judy-1 { width: 140px; right: 12px; bottom: 6px; }
+  .judy-2 { width: 110px; left: 10px; bottom: 6px; }
+  .judy-3 { width: 100px; right: 42px; top: 8px; }
+  .gallery img { width: 150px; height: 200px; }
+}
+
+/* Final page styles (updated with moon + hearts theme) */
+.final-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 10%, #0b1020 0%, #0d1226 50%, #0f1a33 100%);
+  color: #fff;
+  padding: 60px 24px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.final-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border: 1px solid rgba(255,255,255,0.03); }
+.final-card h1 {
+  font-family: 'Playfair Display', 'Dancing Script', serif;
+  letter-spacing: 1px;
+  font-size: 48px;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 18px;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.5);
+}
+.final-list li strong {
+  display: block;
+  font-family: 'Playfair Display', 'Libre Baskerville', serif;
+  font-size: 20px;
+  color: #fff;
+}
+.final-list li p {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 16px;
+  color: #efe7e7;
+  margin: 6px 0 0 0;
+}
+.final-last {
+  margin-top: 22px;
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.6px;
+}
+
+/* Final card background using second image */
+.final-card.final-bg {
+  background-image: url('IMG-20260402-WA0025.jpg.jpeg');
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 48px 36px;
+}
+
+/* Make text readable over background */
+.final-card.final-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.45));
+  border-radius: 16px;
+  pointer-events: none;
+}
+
+.final-card.final-bg .final-list, .final-card.final-bg .final-last {
+  position: relative; z-index: 2;
+}
+
+/* Hide final-gallery-specific styles (if any) */
+.final-gallery { display: none !important; }
+
+@media (max-width: 700px) {
+  .final-card.final-bg { padding: 28px 20px; }
+}
+
+/* Button theme for reused buttons */
+.button {
+  background: #5a4258;
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 28px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  box-shadow: 0 8px 22px rgba(90,66,88,0.15);
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(90,66,88,0.18);
+  opacity: 0.98;
+}
+
+/* Make the two button containers appear on the same line and centered, with space between */
+.back-button, .end-button {
+  display: inline-block;
+  margin-top: 22px;
+  vertical-align: middle;
+}
+
+/* Center the row of buttons inside the page */
+.main-page {
+  text-align: center; /* centers inline-block children */
+}
+
+/* Add explicit gap between the two buttons */
+.back-button { margin-right: 14px; }
+.end-button { margin-left: 14px; }
+
+@media (max-width: 480px) {
+  .button { padding: 10px 16px; font-size: 0.95rem; }
+  .back-button, .end-button { display: block; margin: 12px auto 0; }
+}
+
+/* Hide the blue balloon that overlaps the polaroid photo */
+.balloon-2 {
+  display: none !important;
+}
+
+/* Final page gallery styles */
+.final-gallery {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.final-gallery figure { margin: 0; display: flex; flex-direction: column; align-items: center; }
+.final-gallery img {
+  width: 170px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.2s ease;
+}
+.final-gallery img:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 30px 60px rgba(0,0,0,0.6); }
+.final-gallery figcaption { margin-top: 8px; color: #f3e9e9; font-family: 'Libre Baskerville', serif; font-size: 0.95rem; text-align: center; }
+
+@media (max-width: 700px) {
+  .final-gallery img { width: 130px; height: 170px; }
+}
+
+/* Make final page closing message black */
+.final-card.final-bg .final-last {
+  color: #000 !important;
+}
+
+/* Ensure final closing message is white and readable */
+.final-last {
+  color: #ffffff !important;
+}

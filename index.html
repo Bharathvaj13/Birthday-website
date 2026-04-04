@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happiest Birthday Harini</title>
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decorations" aria-hidden="true">
+    <div class="balloon balloon-1"></div>
+    <div class="balloon balloon-2"></div>
+    <div class="balloon balloon-3"></div>
+    <div class="balloon balloon-4"></div>
+    <div class="balloon balloon-5"></div>
+    <img class="judy-character judy-1" src="Judy.jpg" alt="Judy character 1">
+    <img class="judy-character judy-2" src="judy2.jpg" alt="Judy character 2">
+    <img class="judy-character judy-3" src="judy3.jpg" alt="Judy character 3">
+  </div>
+
+    <div id="introPage" class="intro-page">
+  <div class="intro-card">
+
+    <div class="polaroid-photo">
+      <img src="IMG-20260402-WA0027.jpg.jpeg" alt="Birthday Photo" >
+      <p>lune🌙</p>
+      <p>Kelaamalae kayil vantha Katti thangam neeyae🤍💎</p>
+    </div>
+
+    <div class="intro-content">
+      <h2>Happiest Birthday My Best Friend</h2>
+
+      <p class="intro-quote">
+        "No matter how many people come and go in life, you will always be one of the most special person to me forever raa🤍💫.Wish Youhhh Happiest Birthday  My Judy 🐰🌙💖"
+      </p>
+
+      <button onclick="openMainPage()">Open Your Surprise ✨</button>
+    </div>
+
+    <!-- Intro page audio: attempts to autoplay a specific segment (00:02:05 - 00:02:49) -->
+    <div id="introAudioWrapper" style="display:none;" aria-hidden="true">
+      <audio id="introAudio" preload="auto">
+        <source src="Eppadi Vandhaayo - NaaSongs.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Full-screen overlay to request audio permission when autoplay is blocked -->
+    <div id="audioOverlay" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(0,0,0,0.55);z-index:3000;">
+      <div style="background:#fff;padding:22px 28px;border-radius:12px;text-align:center;max-width:320px;margin:0 20px;">
+        <div style="font-size:18px;font-weight:700;margin-bottom:8px;color:#222">Tap to enable audio</div>
+        <div style="font-size:14px;color:#555;margin-bottom:16px">To hear the birthday song, please tap allow.</div>
+        <button id="enableAudioBtn" style="background:#5a4258;color:#fff;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:700;">Play</button>
+      </div>
+    </div>
+
+    <script>
+      function openMainPage() {
+        window.location.href = 'surprise.html';
+      }
+      function goBackToIntro() {
+        window.location.href = 'index.html';
+      }
+
+      (function() {
+        var audio = document.getElementById('introAudio');
+        var wrapper = document.getElementById('introAudioWrapper');
+        var overlay = document.getElementById('audioOverlay');
+        var btn = document.getElementById('enableAudioBtn');
+        if (!audio) return;
+
+        var startSec = 2*60 + 5; // 125
+        var endSec = 2*60 + 49;  // 169
+
+        function stopAtEnd() {
+          if (audio.currentTime >= endSec - 0.12) {
+            audio.pause();
+            audio.currentTime = endSec;
+            audio.removeEventListener('timeupdate', stopAtEnd);
+          }
+        }
+
+        function prepareAndPlay(muted) {
+          try { if (startSec < audio.duration) audio.currentTime = startSec; } catch (e) {}
+          audio.muted = !!muted;
+          var p = audio.play();
+          if (p && typeof p.then === 'function') {
+            return p;
+          }
+          return Promise.reject();
+        }
+
+        // Try muted autoplay first (most browsers allow muted autoplay)
+        audio.addEventListener('loadedmetadata', function() {
+          prepareAndPlay(true).then(function() {
+            // muted autoplay succeeded; if user previously allowed audio, unmute
+            var allowed = localStorage.getItem('audioAllowed');
+            if (allowed === '1') {
+              // try to unmute after a short delay
+              setTimeout(function() {
+                audio.muted = false;
+                audio.play().catch(function(){});
+              }, 200);
+            }
+            audio.addEventListener('timeupdate', stopAtEnd);
+            // keep wrapper hidden
+          }).catch(function() {
+            // muted autoplay failed -> show overlay to request gesture
+            overlay.style.display = 'flex';
+            wrapper.style.display = 'block';
+            // When user enables, play the segment with sound
+            btn.addEventListener('click', function onClick() {
+              prepareAndPlay(false).then(function() {
+                overlay.style.display = 'none';
+                wrapper.style.display = 'none';
+                localStorage.setItem('audioAllowed', '1');
+                audio.addEventListener('timeupdate', stopAtEnd);
+              }).catch(function() {
+                // if still blocked, keep overlay visible
+              });
+            });
+          });
+        });
+
+        // Fire loadedmetadata immediately if already available
+        if (audio.readyState >= 1) {
+          var ev = new Event('loadedmetadata');
+          audio.dispatchEvent(ev);
+        }
+
+        // As an extra convenience: if the user previously allowed audio, attempt unmuted play on next visits
+        if (localStorage.getItem('audioAllowed') === '1') {
+          // small delay to allow page to settle
+          setTimeout(function() {
+            try { if (startSec < audio.duration) audio.currentTime = startSec; } catch (e) {}
+            audio.muted = false;
+            audio.play().catch(function(){ /* may still be blocked */ });
+            audio.addEventListener('timeupdate', stopAtEnd);
+          }, 500);
+        }
+
+        // ensure wrapper visible if autoplay blocked and overlay not clicked
+        // the overlay logic above handles this case
+      })();
+    </script>
+  </div>
+</div>
+</body>
+</html>

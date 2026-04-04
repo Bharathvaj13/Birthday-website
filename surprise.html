@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surprise for Harini</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="decorations" aria-hidden="true">
+    <div class="balloon balloon-1"></div>
+    <div class="balloon balloon-2"></div>
+    <div class="balloon balloon-3"></div>
+    <div class="balloon balloon-4"></div>
+    <div class="balloon balloon-5"></div>
+    <img class="judy-character judy-1" src="Judy.jpg" alt="Judy character 1">
+    <img class="judy-character judy-2" src="judy2.jpg" alt="Judy character 2">
+    <img class="judy-character judy-3" src="judy3.jpg" alt="Judy character 3">
+  </div>
+
+  <div class="main-page">
+    <div class="main-greeting">
+      <h1>Happy Birthday Harini🐰🌙💖</h1>
+      <p>
+        Wishing you all the love, laughter and happiness today and always. You mean the world to me — here's a small surprise made with lots of love. And I miss Youhhh so muchhh machii...🥺🤍🤌🏻.
+        Be Happy Forever💫, my best friend🫂... I Love you always raa 💗🌙∞.... 
+      </p>
+    </div>
+
+    <div class="audio-control">
+      <audio id="bgAudio" controls>
+        <source src="munbe_va.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <div class="gallery">
+      <figure>
+        <img src="IMG-20260402-WA0022.jpg.jpeg" alt="photo1" onclick="openLightbox(this.src)">
+        <figcaption>Always my sunshine 🌞</figcaption>
+      </figure>
+      <figure>
+        <img src="IMG-20260402-WA0025.jpg.jpeg" alt="photo2" onclick="openLightbox(this.src)">
+        <figcaption>Forever my partner in crime 💫</figcaption>
+      </figure>
+      <figure>
+        <img src="IMG-20260402-WA0028.jpg.jpeg" alt="photo3" onclick="openLightbox(this.src)">
+        <figcaption>Laughs, coffee and you ☕️💕</figcaption>
+      </figure>
+      <figure>
+        <img src="IMG-20260402-WA0033.jpg.jpeg" alt="photo4" onclick="openLightbox(this.src)">
+        <figcaption>My irreplaceable Bestuu Friend 🌙💖</figcaption>
+      </figure>
+    </div>
+
+    <div class="back-button">
+      <button class="intro-content button" onclick="window.location.href='index.html'">Back to Intro</button>
+    </div>
+
+    <div class="end-button">
+      <button class="intro-content button" onclick="window.location.href='final.html'">The End</button>
+    </div>
+
+    <!-- Lightbox for full image preview -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+      <button class="close" onclick="closeLightbox(event)">✕</button>
+      <img id="lightboxImg" src="" alt="preview">
+    </div>
+
+    <script>
+      function openLightbox(src) {
+        var lb = document.getElementById('lightbox');
+        var img = document.getElementById('lightboxImg');
+        img.src = src;
+        lb.classList.add('open');
+      }
+      function closeLightbox(e) {
+        if (e && e.target && (e.target.id === 'lightbox' || e.target.classList.contains('close'))) {
+          document.getElementById('lightbox').classList.remove('open');
+          document.getElementById('lightboxImg').src = '';
+        }
+        // prevent propagation from inner clicks
+        if (e) e.stopPropagation();
+      }
+
+      // Attempt to autoplay the audio when the page loads.
+      // If autoplay succeeds we hide the native controls so the play icon is not shown.
+      window.addEventListener('load', function () {
+        var a = document.getElementById('bgAudio');
+        if (!a) return;
+
+        // Try to play. If allowed, hide controls. If blocked, keep controls visible.
+        var playPromise = a.play();
+        if (playPromise !== undefined) {
+          playPromise.then(function() {
+            // Autoplay succeeded: hide native controls
+            a.controls = false;
+          }).catch(function() {
+            // Autoplay blocked: ensure controls are visible so user can play
+            a.controls = true;
+          });
+        } else {
+          // Older browsers: fallback to showing controls
+          a.controls = true;
+        }
+      });
+    </script>
+  </div>
+</body>
+</html>
